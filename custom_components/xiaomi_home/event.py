@@ -93,4 +93,7 @@ class Event(MIoTEventEntity, EventEntity):
     ) -> None:
         """An event is occurred."""
         _LOGGER.debug('%s, attributes: %s', name, str(arguments))
+        if getattr(self.device_class, 'value', self.device_class) == 'doorbell':
+            arguments = {**(arguments or {}), 'miot_event_type': name}
+            name = 'ring'
         self._trigger_event(event_type=name, event_attributes=arguments)

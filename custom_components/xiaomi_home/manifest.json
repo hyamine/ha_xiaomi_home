@@ -25,7 +25,7 @@
         "cryptography",
         "psutil"
     ],
-    "version": "v0.4.7-hyamine.1",
+    "version": "v0.4.7-hyamine.2",
     "zeroconf": [
         "_miot-central._tcp.local."
     ]

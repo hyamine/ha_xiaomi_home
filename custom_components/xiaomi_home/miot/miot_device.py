@@ -1403,7 +1403,10 @@ class MIoTEventEntity(Entity):
             f'{"* "if self.spec.proprietary else " "}'
             f'{self.service.description_trans} {spec.description_trans}')
         self._attr_available = miot_device.online
-        self._attr_event_types = [spec.description_trans]
+        if getattr(spec.device_class, 'value', spec.device_class) == 'doorbell':
+            self._attr_event_types = ['ring']
+        else:
+            self._attr_event_types = [spec.description_trans]
 
         self._arguments_map = {}
         for prop in spec.argument:
