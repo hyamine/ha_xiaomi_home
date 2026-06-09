@@ -98,6 +98,11 @@ class Sensor(MIoTPropertyEntity, SensorEntity):
             self._attr_icon = 'mdi:format-text'
             self._attr_native_unit_of_measurement = None
             self._attr_options = self._value_list.descriptions
+        elif spec.format_ == str:
+            self._attr_device_class = None
+            self._attr_icon = 'mdi:format-text'
+            self._attr_native_unit_of_measurement = None
+            self._attr_state_class = None
         else:
             self._attr_device_class = spec.device_class
             if spec.external_unit:
